@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Suhana 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    overflow: hidden;
+}
+
+.container {
+    margin-top: 80px;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2.5em;
+}
+
+p {
+    font-size: 1.2em;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: #e63950;
+}
+
+.hidden {
+    display: none;
+}
+
+/* floating hearts */
+.heart {
+    position: absolute;
+    color: red;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+
+<script>
+function nextScreen(id) {
+    document.querySelectorAll(".screen").forEach(el => el.classList.add("hidden"));
+    document.getElementById(id).classList.remove("hidden");
+}
+
+function createHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (20 + Math.random() * 20) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+    }, 300);
+}
+</script>
+
+</head>
+
+<body onload="createHearts()">
+
+<div class="container">
+
+    <!-- Screen 1 -->
+    <div id="s1" class="screen">
+        <h1>Hey Suhana 🥺</h1>
+        <p>Mujhse thodi si galti ho gayi...</p>
+        <button onclick="nextScreen('s2')">Next 👉</button>
+    </div>
+
+    <!-- Screen 2 -->
+    <div id="s2" class="screen hidden">
+        <h1>Sorry 😔</h1>
+        <p>Main sach me tumhe hurt nahi karna chahta tha 💔</p>
+        <button onclick="nextScreen('s3')">Next 👉</button>
+    </div>
+
+    <!-- Screen 3 -->
+    <div id="s3" class="screen hidden">
+        <h1>You Matter 💖</h1>
+        <p>Tum important ho 🙂 aur main nahi chahta tum gussa raho</p>
+        <button onclick="nextScreen('s4')">Last 👉</button>
+    </div>
+
+    <!-- Screen 4 -->
+    <div id="s4" class="screen hidden">
+        <h1>Ek Smile? 😊</h1>
+        <p>Please maan jao na yaar 🥺🤝</p>
+        <p>Promise — dobara aisa nahi hoga 💯</p>
+        <button onclick="alert('Thank you Suhana 😊💖')">Okay 😊</button>
+    </div>
+
+</div>
+
+<!-- Soft background music -->
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+</body>
+</html>
